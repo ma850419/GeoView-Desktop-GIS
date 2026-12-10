@@ -1,0 +1,9 @@
+GeoView Desktop GIS — licensing status
+
+The license has not yet been selected by the copyright holder.
+
+This repository distributes a compiled binary only. The absence of an open-source license does not grant permission to modify, redistribute, reverse engineer, or incorporate the software into another product. Applicable law may provide default copyright protections.
+
+Before public distribution, select and publish terms covering permitted use, redistribution, modification, commercial use, third-party notices, warranty, and liability.
+
+Do not add an open-source license unless the copyright holder has deliberately chosen that licensing model.

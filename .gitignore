@@ -1,0 +1,10 @@
+# Do not commit the installer or other large binaries to the repository.
+*.exe
+*.msi
+*.7z
+*.zip
+build/
+dist/
+__pycache__/
+*.py[cod]
+.env
