@@ -14,12 +14,32 @@ main{padding:34px 22px 60px}h2{margin:32px 0 13px}.grid{display:grid;grid-templa
 .card{background:white;border:1px solid #dce5ee;border-radius:13px;padding:20px;box-shadow:0 5px 18px #18344e0b}.muted{color:var(--muted)}
 .notice{background:#e8f5f6;border-left:4px solid var(--teal);padding:13px 16px;border-radius:5px}
 footer{padding:22px;background:#e8eef5;color:var(--muted);font-size:.9rem}a{color:var(--blue)}
+
+/* Public statistics */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:22px 0 30px}
+.stat-card{background:white;border:1px solid #dce5ee;border-radius:13px;padding:20px;box-shadow:0 5px 18px #18344e0b;text-align:center}
+.stat-label{display:block;color:var(--muted);font-weight:600;margin-bottom:8px}
+.stat-number{display:block;color:var(--navy);font-size:2rem;line-height:1.2;font-weight:750}
+.stat-note{display:block;color:var(--muted);font-size:.82rem;margin-top:8px}
 </style></head><body>
 <header><div class="wrap"><div class="tag">Desktop GIS · Windows</div><h1>GeoView Desktop GIS</h1>
 <p>Explore geospatial data and work with AI-based image-segmentation workflows in a Windows desktop application.</p>
 <span class="pill">Version 1.0.0</span><span class="pill">Windows 10/11 · 64-bit</span><span class="pill">Installer ~1.4 GB</span>
 <div class="actions"><a class="btn" href="https://github.com/ma850419/GeoView-Desktop-GIS/releases/tag/v1.0.0">Download GeoView 1.0.0</a><a class="btn alt" href="docs/INSTALLATION.md">Installation guide</a><a class="btn alt" href="https://github.com/ma850419/GeoView-Desktop-GIS">Repository</a></div></div></header>
 <main class="wrap">
+<h2>GeoView community statistics</h2>
+<div class="stats-grid" aria-label="GeoView website and download statistics">
+  <div class="stat-card">
+    <span class="stat-label">Website visits</span>
+    <span class="stat-number" id="website-visits-counter">Loading…</span>
+    <span class="stat-note">Total page views recorded by GoatCounter</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Installer downloads</span>
+    <span class="stat-number" id="installer-download-counter">Loading…</span>
+    <span class="stat-note">GitHub release downloads for GeoView_Setup_1.0.0.exe</span>
+  </div>
+</div>
 <div class="notice"><b>Version 1.0.0:</b> Download the Windows installer from the Assets section of the official GitHub release. Visit the official GeoView repository and release pages for downloads and documentation.</div>
 <h2>About GeoView</h2><p>GeoView is a desktop Geographic Information System designed to bring geospatial data viewing, layer management, and AI-based image-segmentation workflows into one Windows application.</p>
 <h2>Key capabilities</h2><div class="grid">
@@ -31,4 +51,49 @@ footer{padding:22px;background:#e8eef5;color:var(--muted);font-size:.9rem}a{colo
 <h2>Download</h2><div class="card"><b>GeoView_Setup_1.0.0.exe</b> — approximately 1.4 GB<p>Download from the Assets section of the official GitHub release. Verify the SHA-256 checksum when one is published.</p><a href="https://github.com/ma850419/GeoView-Desktop-GIS/releases/tag/v1.0.0">Open GeoView v1.0.0 Release →</a></div>
 <h2>Documentation and support</h2><ul><li><a href="docs/INSTALLATION.md">Installation and system requirements</a></li><li><a href="docs/RELEASE_NOTES_1.0.0.md">Release notes</a></li><li><a href="https://github.com/ma850419/GeoView-Desktop-GIS/issues">Report an issue</a></li></ul>
 <p class="muted">Licensing terms have not yet been determined. No open-source license is granted at this time.</p></main>
-<footer><div class="wrap">GeoView Desktop GIS · Version 1.0.0</div></footer></body></html>
+<footer><div class="wrap">GeoView Desktop GIS · Version 1.0.0</div></footer>
+<script>
+// GoatCounter visitor tracking and public total page-view display.
+(function () {
+  var gcScript = document.createElement('script');
+  gcScript.dataset.goatcounter = 'https://ma850419.goatcounter.com/count';
+  gcScript.async = true;
+  gcScript.src = 'https://gc.zgo.at/count.js';
+  gcScript.onload = function () {
+    if (window.goatcounter && typeof window.goatcounter.visit_count === 'function') {
+      window.goatcounter.visit_count({
+        append: '#website-visits-counter',
+        no_branding: true,
+        style: 'div { border: 0; background: transparent; color: #122d4b; padding: 0; margin: 0; font: inherit; font-size: 2rem; font-weight: 750; } #gcvc-for, #gcvc-by { display: none; }'
+      });
+    } else {
+      document.getElementById('website-visits-counter').textContent = 'Unavailable';
+    }
+  };
+  gcScript.onerror = function () {
+    document.getElementById('website-visits-counter').textContent = 'Unavailable';
+  };
+  document.head.appendChild(gcScript);
+})();
+
+// Read the public GitHub release asset's download_count.
+(async function () {
+  var output = document.getElementById('installer-download-counter');
+  try {
+    var response = await fetch('https://api.github.com/repos/ma850419/GeoView-Desktop-GIS/releases/tags/v1.0.0', {
+      headers: { 'Accept': 'application/vnd.github+json' }
+    });
+    if (!response.ok) throw new Error('GitHub API request failed');
+    var release = await response.json();
+    var installer = (release.assets || []).find(function (asset) {
+      return asset.name === 'GeoView_Setup_1.0.0.exe';
+    });
+    if (!installer) throw new Error('Installer asset not found');
+    output.textContent = Number(installer.download_count || 0).toLocaleString();
+  } catch (error) {
+    output.textContent = 'Unavailable';
+    console.error('Could not load GeoView installer download count:', error);
+  }
+})();
+</script>
+</body></html>
