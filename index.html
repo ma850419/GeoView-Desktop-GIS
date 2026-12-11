@@ -15,31 +15,33 @@ main{padding:34px 22px 60px}h2{margin:32px 0 13px}.grid{display:grid;grid-templa
 .notice{background:#e8f5f6;border-left:4px solid var(--teal);padding:13px 16px;border-radius:5px}
 footer{padding:22px;background:#e8eef5;color:var(--muted);font-size:.9rem}a{color:var(--blue)}
 
-/* Public statistics */
-.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:22px 0 30px}
-.stat-card{background:white;border:1px solid #dce5ee;border-radius:13px;padding:20px;box-shadow:0 5px 18px #18344e0b;text-align:center}
-.stat-label{display:block;color:var(--muted);font-weight:600;margin-bottom:8px}
-.stat-number{display:block;color:var(--navy);font-size:2rem;line-height:1.2;font-weight:750}
-.stat-note{display:block;color:var(--muted);font-size:.82rem;margin-top:8px}
+/* Compact floating community statistics panel */
+.stats-panel{position:fixed;right:18px;top:42%;transform:translateY(-50%);z-index:1000;width:178px;padding:12px;background:#ffffffed;border:1px solid #dce5ee;border-radius:12px;box-shadow:0 6px 22px #18344e20;backdrop-filter:blur(8px)}
+.stats-heading{font-size:.76rem;line-height:1.3;font-weight:750;color:var(--navy);margin:0 0 9px;text-align:center}
+.stat-item{padding:8px 5px;text-align:center;border-top:1px solid #e7edf3}
+.stat-label{display:block;color:var(--muted);font-size:.76rem;font-weight:600;line-height:1.25}
+.stat-number{display:block;color:var(--navy);font-size:1.45rem;line-height:1.25;font-weight:750;margin-top:3px}
+.stat-note{display:block;color:var(--muted);font-size:.65rem;line-height:1.2;margin-top:3px}
+@media(max-width:700px){.stats-panel{top:auto;bottom:12px;right:50%;transform:translateX(50%);width:min(94vw,390px);display:grid;grid-template-columns:1fr 1fr;gap:0;padding:8px 10px}.stats-heading{grid-column:1/-1;margin-bottom:3px}.stat-item{border-top:0;padding:4px 6px}.stat-item+ .stat-item{border-left:1px solid #e7edf3}.stat-number{font-size:1.25rem}body{padding-bottom:95px}}
 </style></head><body>
 <header><div class="wrap"><div class="tag">Desktop GIS · Windows</div><h1>GeoView Desktop GIS</h1>
 <p>Explore geospatial data and work with AI-based image-segmentation workflows in a Windows desktop application.</p>
 <span class="pill">Version 1.0.0</span><span class="pill">Windows 10/11 · 64-bit</span><span class="pill">Installer ~1.4 GB</span>
 <div class="actions"><a class="btn" href="https://github.com/ma850419/GeoView-Desktop-GIS/releases/tag/v1.0.0">Download GeoView 1.0.0</a><a class="btn alt" href="docs/INSTALLATION.md">Installation guide</a><a class="btn alt" href="https://github.com/ma850419/GeoView-Desktop-GIS">Repository</a></div></div></header>
 <main class="wrap">
-<h2>GeoView community statistics</h2>
-<div class="stats-grid" aria-label="GeoView website and download statistics">
-  <div class="stat-card">
+<aside class="stats-panel" aria-label="GeoView community statistics">
+  <h2 class="stats-heading">GeoView statistics</h2>
+  <div class="stat-item">
     <span class="stat-label">Website visits</span>
     <span class="stat-number" id="website-visits-counter">Loading…</span>
-    <span class="stat-note">Total page views recorded by GoatCounter</span>
+    <span class="stat-note">Total page views</span>
   </div>
-  <div class="stat-card">
+  <div class="stat-item">
     <span class="stat-label">Installer downloads</span>
     <span class="stat-number" id="installer-download-counter">Loading…</span>
-    <span class="stat-note">GitHub release downloads for GeoView_Setup_1.0.0.exe</span>
+    <span class="stat-note">Version 1.0.0</span>
   </div>
-</div>
+</aside>
 <div class="notice"><b>Version 1.0.0:</b> Download the Windows installer from the Assets section of the official GitHub release. Visit the official GeoView repository and release pages for downloads and documentation.</div>
 <h2>About GeoView</h2><p>GeoView is a desktop Geographic Information System designed to bring geospatial data viewing, layer management, and AI-based image-segmentation workflows into one Windows application.</p>
 <h2>Key capabilities</h2><div class="grid">
@@ -64,7 +66,7 @@ footer{padding:22px;background:#e8eef5;color:var(--muted);font-size:.9rem}a{colo
       window.goatcounter.visit_count({
         append: '#website-visits-counter',
         no_branding: true,
-        style: 'div { border: 0; background: transparent; color: #122d4b; padding: 0; margin: 0; font: inherit; font-size: 2rem; font-weight: 750; } #gcvc-for, #gcvc-by { display: none; }'
+        style: 'div { border: 0; background: transparent; color: #122d4b; padding: 0; margin: 0; font: inherit; font-size: 1.45rem; font-weight: 750; } #gcvc-for, #gcvc-by { display: none; }'
       });
     } else {
       document.getElementById('website-visits-counter').textContent = 'Unavailable';
