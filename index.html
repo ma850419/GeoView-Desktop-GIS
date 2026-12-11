@@ -14,15 +14,15 @@ main{padding:34px 22px 60px}h2{margin:32px 0 13px}.grid{display:grid;grid-templa
 .card{background:white;border:1px solid #dce5ee;border-radius:13px;padding:20px;box-shadow:0 5px 18px #18344e0b}.muted{color:var(--muted)}
 .notice{background:#e8f5f6;border-left:4px solid var(--teal);padding:13px 16px;border-radius:5px}
 footer{padding:22px;background:#e8eef5;color:var(--muted);font-size:.9rem}a{color:var(--blue)}
-
-/* Compact floating community statistics panel */
-.stats-panel{position:fixed;right:18px;top:42%;transform:translateY(-50%);z-index:1000;width:178px;padding:12px;background:#ffffffed;border:1px solid #dce5ee;border-radius:12px;box-shadow:0 6px 22px #18344e20;backdrop-filter:blur(8px)}
-.stats-heading{font-size:.76rem;line-height:1.3;font-weight:750;color:var(--navy);margin:0 0 9px;text-align:center}
-.stat-item{padding:8px 5px;text-align:center;border-top:1px solid #e7edf3}
-.stat-label{display:block;color:var(--muted);font-size:.76rem;font-weight:600;line-height:1.25}
-.stat-number{display:block;color:var(--navy);font-size:1.45rem;line-height:1.25;font-weight:750;margin-top:3px}
-.stat-note{display:block;color:var(--muted);font-size:.65rem;line-height:1.2;margin-top:3px}
-@media(max-width:700px){.stats-panel{top:auto;bottom:12px;right:50%;transform:translateX(50%);width:min(94vw,390px);display:grid;grid-template-columns:1fr 1fr;gap:0;padding:8px 10px}.stats-heading{grid-column:1/-1;margin-bottom:3px}.stat-item{border-top:0;padding:4px 6px}.stat-item+ .stat-item{border-left:1px solid #e7edf3}.stat-number{font-size:1.25rem}body{padding-bottom:95px}}
+/* Compact floating statistics panel */
+.stats-panel{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:1000;width:190px;background:rgba(255,255,255,.97);border:1px solid #dce5ee;border-right:4px solid var(--teal);border-radius:12px;padding:13px 14px;box-shadow:0 8px 28px #18344e20;text-align:center}
+.stats-panel h2{font-size:15px;line-height:1.3;margin:0 0 10px;color:var(--navy)}
+.stat-block{padding:9px 0}.stat-block+.stat-block{border-top:1px solid #e3eaf0}
+.stat-label{font-size:12px;color:var(--muted);font-weight:600;line-height:1.35}
+.stat-number{font-size:27px;line-height:1.25;font-weight:750;color:var(--navy);margin:3px 0;min-height:34px;font-variant-numeric:tabular-nums}
+.stat-note{font-size:10px;color:var(--muted)}
+@media(max-width:760px){.stats-panel{top:auto;bottom:12px;right:12px;transform:none;width:min(310px,calc(100vw - 24px));padding:9px 12px}.stats-panel h2{margin-bottom:4px}.stats-row{display:grid;grid-template-columns:1fr 1fr}.stat-block{padding:5px}.stat-block+.stat-block{border-top:0;border-left:1px solid #e3eaf0}.stat-number{font-size:23px;min-height:29px}}
+@media(min-width:761px){main.wrap{padding-right:225px}}
 </style></head><body>
 <header><div class="wrap"><div class="tag">Desktop GIS · Windows</div><h1>GeoView Desktop GIS</h1>
 <p>Explore geospatial data and work with AI-based image-segmentation workflows in a Windows desktop application.</p>
@@ -30,18 +30,12 @@ footer{padding:22px;background:#e8eef5;color:var(--muted);font-size:.9rem}a{colo
 <div class="actions"><a class="btn" href="https://github.com/ma850419/GeoView-Desktop-GIS/releases/tag/v1.0.0">Download GeoView 1.0.0</a><a class="btn alt" href="docs/INSTALLATION.md">Installation guide</a><a class="btn alt" href="https://github.com/ma850419/GeoView-Desktop-GIS">Repository</a></div></div></header>
 <main class="wrap">
 <aside class="stats-panel" aria-label="GeoView community statistics">
-  <h2 class="stats-heading">GeoView statistics</h2>
-  <div class="stat-item">
-    <span class="stat-label">Website visits</span>
-    <span class="stat-number" id="website-visits-counter">Loading…</span>
-    <span class="stat-note">Total page views</span>
-  </div>
-  <div class="stat-item">
-    <span class="stat-label">Installer downloads</span>
-    <span class="stat-number" id="installer-download-counter">Loading…</span>
-    <span class="stat-note">Version 1.0.0</span>
-  </div>
-</aside>
+<h2>GeoView statistics</h2>
+<div class="stats-row">
+  <div class="stat-block"><div class="stat-label">Website visits</div><div class="stat-number" id="visitor-count">—</div><div class="stat-note">Total recorded visits</div></div>
+  <div class="stat-block"><div class="stat-label">Installer downloads</div><div class="stat-number" id="download-count">—</div><div class="stat-note">Version 1.0.0</div></div>
+</div></aside>
+
 <div class="notice"><b>Version 1.0.0:</b> Download the Windows installer from the Assets section of the official GitHub release. Visit the official GeoView repository and release pages for downloads and documentation.</div>
 <h2>About GeoView</h2><p>GeoView is a desktop Geographic Information System designed to bring geospatial data viewing, layer management, and AI-based image-segmentation workflows into one Windows application.</p>
 <h2>Key capabilities</h2><div class="grid">
@@ -54,47 +48,34 @@ footer{padding:22px;background:#e8eef5;color:var(--muted);font-size:.9rem}a{colo
 <h2>Documentation and support</h2><ul><li><a href="docs/INSTALLATION.md">Installation and system requirements</a></li><li><a href="docs/RELEASE_NOTES_1.0.0.md">Release notes</a></li><li><a href="https://github.com/ma850419/GeoView-Desktop-GIS/issues">Report an issue</a></li></ul>
 <p class="muted">Licensing terms have not yet been determined. No open-source license is granted at this time.</p></main>
 <footer><div class="wrap">GeoView Desktop GIS · Version 1.0.0</div></footer>
+<!-- GoatCounter tracking -->
+<script data-goatcounter="https://ma850419.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
-// GoatCounter visitor tracking and public total page-view display.
-(function () {
-  var gcScript = document.createElement('script');
-  gcScript.dataset.goatcounter = 'https://ma850419.goatcounter.com/count';
-  gcScript.async = true;
-  gcScript.src = 'https://gc.zgo.at/count.js';
-  gcScript.onload = function () {
-    if (window.goatcounter && typeof window.goatcounter.visit_count === 'function') {
-      window.goatcounter.visit_count({
-        append: '#website-visits-counter',
-        no_branding: true,
-        style: 'div { border: 0; background: transparent; color: #122d4b; padding: 0; margin: 0; font: inherit; font-size: 1.45rem; font-weight: 750; } #gcvc-for, #gcvc-by { display: none; }'
-      });
-    } else {
-      document.getElementById('website-visits-counter').textContent = 'Unavailable';
-    }
-  };
-  gcScript.onerror = function () {
-    document.getElementById('website-visits-counter').textContent = 'Unavailable';
-  };
-  document.head.appendChild(gcScript);
-})();
-
-// Read the public GitHub release asset's download_count.
 (async function () {
-  var output = document.getElementById('installer-download-counter');
+  const visitorEl = document.getElementById('visitor-count');
+  const downloadEl = document.getElementById('download-count');
+  // TOTAL returns the overall site count; no iframe or branded counter is embedded.
   try {
-    var response = await fetch('https://api.github.com/repos/ma850419/GeoView-Desktop-GIS/releases/tags/v1.0.0', {
-      headers: { 'Accept': 'application/vnd.github+json' }
-    });
-    if (!response.ok) throw new Error('GitHub API request failed');
-    var release = await response.json();
-    var installer = (release.assets || []).find(function (asset) {
-      return asset.name === 'GeoView_Setup_1.0.0.exe';
-    });
-    if (!installer) throw new Error('Installer asset not found');
-    output.textContent = Number(installer.download_count || 0).toLocaleString();
+    const response = await fetch('https://ma850419.goatcounter.com/counter/TOTAL.json', {cache: 'no-store'});
+    if (!response.ok) throw new Error('Visitor count unavailable (HTTP ' + response.status + ')');
+    const data = await response.json();
+    visitorEl.textContent = data.count ?? '—';
   } catch (error) {
-    output.textContent = 'Unavailable';
-    console.error('Could not load GeoView installer download count:', error);
+    visitorEl.textContent = 'N/A';
+    visitorEl.title = 'Could not load the public GoatCounter total. Check that public visitor counts are enabled in GoatCounter settings.';
+    console.warn('GoatCounter visitor count:', error);
+  }
+
+  try {
+    const response = await fetch('https://api.github.com/repos/ma850419/GeoView-Desktop-GIS/releases/tags/v1.0.0', {headers: {'Accept': 'application/vnd.github+json'}});
+    if (!response.ok) throw new Error('GitHub download count unavailable');
+    const release = await response.json();
+    const asset = (release.assets || []).find(item => item.name === 'GeoView_Setup_1.0.0.exe');
+    downloadEl.textContent = asset ? Number(asset.download_count).toLocaleString() : '0';
+  } catch (error) {
+    downloadEl.textContent = '—';
+    downloadEl.title = 'Could not load the GitHub release download count.';
+    console.warn('GeoView download count:', error);
   }
 })();
 </script>
