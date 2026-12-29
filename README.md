@@ -36,7 +36,7 @@ These are provisional recommendations, not verified minimum specifications. Test
 Report reproducible problems through the repository's Issues page. Include GeoView and Windows versions, steps to reproduce, and error messages. Do not upload confidential datasets.
 
 ## Distribution and licensing
-This repository distributes the compiled Windows installer only; it does not publish source code. **License status: undecided.** No open-source license is granted at this time. Do not assume permission to modify or redistribute the application. The copyright holder should select and publish terms before public distribution.
+This repository distributes the compiled Windows installer only; it does not publish source code. **License status: undecided.** No open-source license is granted at this time. Do not assume permission to modify or redistribute the application. 
 
 ## Disclaimer
 Users are responsible for validating geospatial and AI-generated outputs for their intended use.
